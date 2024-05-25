@@ -99,10 +99,11 @@ The average precision and recall were calculated for 10 queries, considering the
 
 | Top N Documents | Average Precision | Average Recall |
 |-----------------|--------------------|----------------|
-| Top 10          | 0.85               | 0.70           |
-| Top 50          | 0.07               | 0.15           |
-| Top 100         | 0.78               | 0.80           |
-| Top 500         | 0.65               | 0.85           |
+| Top 10          | 0.08               | 0.09           |
+| Top 20          | 0.07               | 0.15           |
+| Top 50          | 0.05               | 0.24           |
+| Top 100         | 0.04               | 0.33           |
+| Top 500         | 0.01               | 0.51           |
 
 
 ## Dependencies
