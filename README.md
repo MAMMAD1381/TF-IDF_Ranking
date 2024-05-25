@@ -23,14 +23,14 @@ This notebook performs the following tasks:
 
 ## Setup
 
-To run this notebook, ensure you have the following:
+To run this notebook, we have used the following:
 - Python 3.x
 - Jupyter Notebook or Google Colab
 - Necessary libraries (see Dependencies section)
 
 ## Project Structure
 
-The notebook is organized into the following sections:
+Our notebook is organized into the following sections:
 
 1. **Imports**: Imports necessary libraries.
 2. **Load Project Path**: Sets up the project directory.
@@ -41,7 +41,7 @@ The notebook is organized into the following sections:
 
 ### 1. Imports
 
-The first section imports the necessary libraries:
+In the first section in our project we import the necessary libraries:
 ```python
 import os
 from bs4 import BeautifulSoup
@@ -61,7 +61,7 @@ nltk.download('stopwords')
 
 ### 2. Load Project Path
 
-Sets up the project directory:
+Now we set up the project directory:
 ```python
 project_path = '/content/drive/MyDrive/Colab Notebooks/TF-IDF_Ranking'
 ```
@@ -114,7 +114,7 @@ The average precision and recall were calculated for 10 queries, considering the
 - `BeautifulSoup`
 - `re`
 
-To install the required libraries, you can run:
+install the required libraries:
 ```sh
 pip install nltk scikit-learn beautifulsoup4
 ```
@@ -161,7 +161,7 @@ def preprocess_text(text):
 
 ### compute_tfidf
 
-This function computes the TF-IDF matrix for the given documents.
+This function in our code computes the TF-IDF matrix for the given documents.
 
 ```python
 def compute_tfidf(documents):
