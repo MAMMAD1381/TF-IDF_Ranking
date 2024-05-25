@@ -104,6 +104,19 @@ The average precision and recall were calculated for different queries, consider
 | Top 50          | 0.05               | 0.24           |
 | Top 100         | 0.04               | 0.33           |
 | Top 500         | 0.01               | 0.51           |
+### presision and recall evaluation
+Precision: The percentage of retrieved documents that are relevant.
+Recall: The percentage of relevant documents that are retrieved.
+- Top 10 Documents:
+For a small number of retrieved documents (10 documents), both Precision and Recall are relatively low. This implies that a small percentage of the retrieved documents are relevant, and a small percentage of the relevant documents have been retrieved. This might be due to the limited number of documents reviewed, reducing the chance of finding relevant ones.
+- Top 20 Documents:
+With the number of retrieved documents increasing to 20, Precision decreases while Recall increases. This indicates that as more documents are retrieved, more relevant documents are found, but the proportion of relevant documents to the total retrieved decreases.
+- Top 50 Documents:
+As the number of retrieved documents reaches 50, Precision continues to decrease and Recall increases. This trend shows that increasing the number of retrieved documents results in a higher percentage of relevant documents being retrieved, though the proportion of relevant documents to the total retrieved continues to decline.
+- Top 100 Documents:
+For 100 retrieved documents, Precision decreases further while Recall increases more significantly. This is consistent with the previous trends observed.
+- Top 500 Documents:
+In this case, Precision reaches has lowest value (0.01) while Recall reaches its highest value (0.51). This indicates that with a significant increase in the number of retrieved documents, a higher percentage of relevant documents are found, but the proportion of relevant documents to the total retrieved becomes very low because the relevance file has small number of documents.
 
 
 ## Dependencies
@@ -178,10 +191,10 @@ def rank_documents(query):
   ranked_documents = [(list(preprocessed_documents.keys())[index], cosine_similarities[index]) for index in ranked_indices]
   return ranked_documents
 ```
-- **query_tfidf = process_and_vectorize_query(query)**: Calls the `process_and_vectorize_query` function to preprocess the query and transform it into a TF-IDF vector.
+- **query_tfidf = process_and_vectorize_query(query)**: Uses the `process_and_vectorize_query` function to preprocess the query and transform it into a TF-IDF vector.
 - **cosine_similarities = cosine_similarity(query_tfidf, tfidf_matrix).flatten()**: Computes the cosine similarities between the query TF-IDF vector and the TF-IDF matrix of the documents, and flattens the result to a 1D array.
-- **ranked_indices = cosine_similarities.argsort()[::-1]**: Sorts the indices of the cosine similarities in descending order to rank the documents from most to least similar to the query.
-- **ranked_documents = [(list(preprocessed_documents.keys())[index], cosine_similarities[index]) for index in ranked_indices]**: Constructs a list of tuples containing document identifiers and their corresponding similarity scores, ordered by similarity.
+- **ranked_indices = cosine_similarities.argsort()[::-1]**: Sorts the indices of the cosine similarities in descending order(based on project task) to rank the documents from most to least similar to the query.
+- **ranked_documents = [(list(preprocessed_documents.keys())[index], cosine_similarities[index]) for index in ranked_indices]**: Makes a list of tuples containing document identifiers and their corresponding similarity scores, ordered by similarity.
 - **return ranked_documents**: Returns the list of ranked documents with their similarity scores.
 
 ```python
@@ -190,8 +203,8 @@ def process_and_vectorize_query(query):
   query_tfidf = vectorizer.transform([processed_query])
   return query_tfidf
 ```
-- **processed_query = preprocess_text(query)**: Calls the `preprocess_text` function to clean and preprocess the input query text.
-- **query_tfidf = vectorizer.transform([processed_query])**: Uses the previously fitted `vectorizer` to transform the preprocessed query into a TF-IDF vector. The query is wrapped in a list to match the expected input format for the `transform` method.
+- **processed_query = preprocess_text(query)**: Calls the `preprocess_text` function to preprocess the input query text.
+- **query_tfidf = vectorizer.transform([processed_query])**: Uses the previously fitted `vectorizer` to transform the preprocessed query into a TF-IDF vector..
 - **return query_tfidf**: Returns the TF-IDF vector representation of the processed query.
 
 ### calculate_cosine_similarity
@@ -203,7 +216,7 @@ def calculate_cosine_similarity(tfidf_matrix):
     cosine_similarities = cosine_similarity(tfidf_matrix)
     return cosine_similarities
 ```
-- **cosine_similarities = cosine_similarity(tfidf_matrix)**: Computes the pairwise cosine similarity between the TF-IDF vectors.
+- **cosine_similarities = cosine_similarity(tfidf_matrix)**: Computes the cosine similarity between the TF-IDF vectors.
 - **return cosine_similarities**: Returns the cosine similarity matrix.
 
 ```python
@@ -229,11 +242,45 @@ def calculate_precision_recall(retrieved, relevant):
 ```
 - **precisions = []**: Initializes an empty list to store precision values for each query.
 - **recalls = []**: Initializes an empty list to store recall values for each query.
-- **for retrieved_set, relevant_set in zip(retrieved, relevant)**: Iterates over pairs of retrieved and relevant document sets, one pair for each query.
-- **if not retrieved_set: precision = 0.0**: If the retrieved set is empty, sets precision to 0.0 since there are no relevant documents retrieved.
-- **else: precision = len(retrieved_set & relevant_set) / len(retrieved_set)**: Otherwise, calculates precision as the ratio of the number of relevant documents retrieved to the total number of documents retrieved.
-- **if not relevant_set: recall = 0.0**: If the relevant set is empty, sets recall to 0.0 since there are no relevant documents to retrieve.
-- **else: recall = len(retrieved_set & relevant_set) / len(relevant_set)**: Otherwise, calculates recall as the ratio of the number of relevant documents retrieved to the total number of relevant documents.
+- **for retrieved_set, relevant_set in zip(retrieved, relevant)**: Iterates over pairs of retrieved and relevant document sets(one pair for each query).
+-  **if block**: If the retrieved set is empty, sets precision to 0.0 since there are no relevant documents retrieved. otherwise, calculates precision as the ratio of the number of relevant documents retrieved to the total number of documents retrieved.
+-  **if block**:  if the relevant set is empty, sets recall to 0.0 since there are no relevant documents to retrieve. otherwise, calculates recall as the ratio of the number of relevant documents retrieved to the total number of relevant documents.
 - **precisions.append(precision)**: Appends the calculated precision for the current query to the precisions list.
 - **recalls.append(recall)**: Appends the calculated recall for the current query to the recalls list.
 - **return precisions, recalls**: Returns the lists of precision and recall values for all queries.
+
+## Custome queries
+We have provided these 5 queriese:
+1. What research has been conducted on the interaction between shock waves and boundary layers in hypersonic flows?
+2. Are there any studies exploring the influence of surface roughness on heat transfer rates in supersonic flow over blunt bodies?
+3. Has there been any investigation into the impact of surface roughness on the aerodynamic performance of hypersonic vehicles?
+4. What experimental or computational methods have been developed to predict the onset of boundary layer separation in high-speed flow over aerodynamic surfaces?
+5. Are there any established methodologies for predicting the behavior of shock waves in transonic flow over airfoils with varying degrees of sweep angle?
+
+and then we checked the results by the given code: 
+```
+ranked_docs_list = []
+num_of_results = 20
+for index, query in enumerate(custom_queries):
+  ranked_docs = rank_documents(query)
+  count = 0
+  ranked_docs_list.append(set())
+  for doc_id, score in ranked_docs:
+    print(f'Query {index+1}: {query}')
+    print(f"1st found doc: {documents[doc_id]['text']}")
+    break
+    print(f'query: {index + 1}, doc_id: {doc_id}')
+    ranked_docs_list[index].add(doc_id)
+    if count == num_of_results: break
+    count += 1
+  print('\n')
+```
+The documents related to the given queries were retrieved with a good degree of accuracy.
+
+## Contributors
+we all contributed in this project equally.
+
+- **[Mohammad Mohammadian]** 
+- **[Ghazale Chakane]** 
+- **[Hiva Shahrokh]** 
+
