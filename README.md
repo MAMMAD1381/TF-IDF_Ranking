@@ -1,6 +1,6 @@
 # TF-IDF Ranking Project
 
-This project represents the process of computing TF-IDF scores and ranking documents based on their similarity. The notebook uses Python libraries such as `BeautifulSoup` for web scraping, `nltk` for natural language processing, and `scikit-learn` for computing TF-IDF and cosine similarity.
+This project represents the process of computing TF-IDF and ranking documents based on their similarity. The notebook uses Python libraries such as `BeautifulSoup` for web scraping, `nltk` for natural language processing, and `scikit-learn` for computing TF-IDF and cosine similarity.
 
 ## Table of Contents
 
@@ -14,9 +14,9 @@ This project represents the process of computing TF-IDF scores and ranking docum
 
 ## Introduction
 
-This notebook performs the following tasks:
+This notebook's tasks:
 1. Imports necessary libraries for text processing and TF-IDF computation.
-2. Loads the project path and utility functions.
+2. Loads the project path .
 3. Preprocesses the text data by removing stopwords and applying stemming.
 4. Computes the TF-IDF matrix for the given documents.
 5. Calculates cosine similarity to rank the documents.
@@ -92,10 +92,10 @@ Calculates cosine similarity to rank the documents.
 
 ## Results
 
-The notebook outputs the ranked list of documents based on their TF-IDF similarity scores. You can modify the input text data and rerun the notebook to see how the rankings change.
-## Average Precision and Recall
+The notebook outputs the ranked list of documents based on their TF-IDF similarity scores.
+### Average Precision and Recall
 
-The average precision and recall were calculated for 10 queries, considering the top 10, 50, 100, and 500 documents. The results are summarized in the following table:
+The average precision and recall were calculated for different queries, considering the top 10, 20, 50, 100, and 500 documents.
 
 | Top N Documents | Average Precision | Average Recall |
 |-----------------|--------------------|----------------|
@@ -118,8 +118,7 @@ install the required libraries:
 ```sh
 pip install nltk scikit-learn beautifulsoup4
 ```
-
-Make sure to download the NLTK stopwords by running the following in the notebook:
+download the NLTK stopwords by running the following in the notebook:
 ```python
 import nltk
 nltk.download('stopwords')
@@ -133,18 +132,12 @@ This function preprocesses the text by removing HTML tags, non-alphabetic charac
 
 ```python
 def preprocess_text(text):
-    # Remove HTML tags
     text = BeautifulSoup(text, "html.parser").get_text()
-    # Remove non-alphabetic characters
     text = re.sub("[^a-zA-Z]", " ", text)
-    # Convert to lowercase
     text = text.lower()
-    # Tokenize
     words = text.split()
-    # Remove stopwords
     stop_words = set(stopwords.words("english"))
     words = [w for w in words if w not in stop_words]
-    # Stemming
     porter = PorterStemmer()
     words = [porter.stem(w) for w in words]
     return " ".join(words)
@@ -157,11 +150,15 @@ def preprocess_text(text):
 - **words = [w for w in words if w not in stop_words]**: Removes stopwords from the text.
 - **porter = PorterStemmer()**: Initializes the Porter Stemmer.
 - **words = [porter.stem(w) for w in words]**: Applies stemming to each word.
-- **return " ".join(words)**: Joins the processed words back into a single string.
+- **return " ".join(words)**: concatenate the processed words into a single string.
 
 ### compute_tfidf
-
+TF-IDF, which stands for Term Frequency-Inverse Document Frequency, is a number that shows how important a word is in a document compared to a group of documents. It's often used in finding information and analyzing text.
 This function in our code computes the TF-IDF matrix for the given documents.
+
+- 1)Term Frequency (TF) measures how often a term shows up in a document
+- 2)Inverse Document Frequency (IDF) measures how uncommon a term is throughout the entire collection of documents
+- 3)TF-IDF Score: The TF-IDF score of a term in a document is found by multiplying its TF by its IDF.
 
 ```python
 def compute_tfidf(documents):
@@ -172,6 +169,30 @@ def compute_tfidf(documents):
 - **vectorizer = TfidfVectorizer()**: Initializes the TF-IDF Vectorizer.
 - **tfidf_matrix = vectorizer.fit_transform(documents)**: Fits the vectorizer to the documents and transforms them into a TF-IDF matrix.
 - **return tfidf_matrix**: Returns the TF-IDF matrix.
+
+```python
+def rank_documents(query):
+  query_tfidf = process_and_vectorize_query(query)
+  cosine_similarities = cosine_similarity(query_tfidf, tfidf_matrix).flatten()
+  ranked_indices = cosine_similarities.argsort()[::-1]
+  ranked_documents = [(list(preprocessed_documents.keys())[index], cosine_similarities[index]) for index in ranked_indices]
+  return ranked_documents
+```
+- **query_tfidf = process_and_vectorize_query(query)**: Calls the `process_and_vectorize_query` function to preprocess the query and transform it into a TF-IDF vector.
+- **cosine_similarities = cosine_similarity(query_tfidf, tfidf_matrix).flatten()**: Computes the cosine similarities between the query TF-IDF vector and the TF-IDF matrix of the documents, and flattens the result to a 1D array.
+- **ranked_indices = cosine_similarities.argsort()[::-1]**: Sorts the indices of the cosine similarities in descending order to rank the documents from most to least similar to the query.
+- **ranked_documents = [(list(preprocessed_documents.keys())[index], cosine_similarities[index]) for index in ranked_indices]**: Constructs a list of tuples containing document identifiers and their corresponding similarity scores, ordered by similarity.
+- **return ranked_documents**: Returns the list of ranked documents with their similarity scores.
+
+```python
+def process_and_vectorize_query(query):
+  processed_query = preprocess_text(query)
+  query_tfidf = vectorizer.transform([processed_query])
+  return query_tfidf
+```
+- **processed_query = preprocess_text(query)**: Calls the `preprocess_text` function to clean and preprocess the input query text.
+- **query_tfidf = vectorizer.transform([processed_query])**: Uses the previously fitted `vectorizer` to transform the preprocessed query into a TF-IDF vector. The query is wrapped in a list to match the expected input format for the `transform` method.
+- **return query_tfidf**: Returns the TF-IDF vector representation of the processed query.
 
 ### calculate_cosine_similarity
 
@@ -184,3 +205,35 @@ def calculate_cosine_similarity(tfidf_matrix):
 ```
 - **cosine_similarities = cosine_similarity(tfidf_matrix)**: Computes the pairwise cosine similarity between the TF-IDF vectors.
 - **return cosine_similarities**: Returns the cosine similarity matrix.
+
+```python
+def calculate_precision_recall(retrieved, relevant):
+  precisions = []
+  recalls = []
+
+  for retrieved_set, relevant_set in zip(retrieved, relevant):
+    if not retrieved_set:
+      precision = 0.0
+    else:
+      precision = len(retrieved_set & relevant_set) / len(retrieved_set)
+
+    if not relevant_set:
+      recall = 0.0
+    else:
+      recall = len(retrieved_set & relevant_set) / len(relevant_set)
+
+    precisions.append(precision)
+    recalls.append(recall)
+
+  return precisions, recalls
+```
+- **precisions = []**: Initializes an empty list to store precision values for each query.
+- **recalls = []**: Initializes an empty list to store recall values for each query.
+- **for retrieved_set, relevant_set in zip(retrieved, relevant)**: Iterates over pairs of retrieved and relevant document sets, one pair for each query.
+- **if not retrieved_set: precision = 0.0**: If the retrieved set is empty, sets precision to 0.0 since there are no relevant documents retrieved.
+- **else: precision = len(retrieved_set & relevant_set) / len(retrieved_set)**: Otherwise, calculates precision as the ratio of the number of relevant documents retrieved to the total number of documents retrieved.
+- **if not relevant_set: recall = 0.0**: If the relevant set is empty, sets recall to 0.0 since there are no relevant documents to retrieve.
+- **else: recall = len(retrieved_set & relevant_set) / len(relevant_set)**: Otherwise, calculates recall as the ratio of the number of relevant documents retrieved to the total number of relevant documents.
+- **precisions.append(precision)**: Appends the calculated precision for the current query to the precisions list.
+- **recalls.append(recall)**: Appends the calculated recall for the current query to the recalls list.
+- **return precisions, recalls**: Returns the lists of precision and recall values for all queries.
