@@ -1,0 +1,5 @@
+What research has been conducted on the interaction between shock waves and boundary layers in hypersonic flows .
+Are there any studies exploring the influence of surface roughness on heat transfer rates in supersonic flow over blunt bodies .
+Has there been any investigation into the impact of surface roughness on the aerodynamic performance of hypersonic vehicles .
+What experimental or computational methods have been developed to predict the onset of boundary layer separation in high-speed flow over aerodynamic surfaces .
+Are there any established methodologies for predicting the behavior of shock waves in transonic flow over airfoils with varying degrees of sweep angle .
