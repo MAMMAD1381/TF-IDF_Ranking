@@ -117,7 +117,7 @@ As the number of retrieved documents reaches 50, Precision continues to decrease
 For 100 retrieved documents, Precision decreases further while Recall increases more significantly. This is consistent with the previous trends observed.
 - Top 500 Documents:
 In this case, Precision reaches has lowest value (0.01) while Recall reaches its highest value (0.51). This indicates that with a significant increase in the number of retrieved documents, a higher percentage of relevant documents are found, but the proportion of relevant documents to the total retrieved becomes very low because the relevance file has small number of documents.
-
+in conclusion the precision decrease when we increase number of documents cause the relevence file has limited number of relevant document and recall increases cause فhe chance that the returned documents are relevant to the file increases. .
 
 ## Dependencies
 
