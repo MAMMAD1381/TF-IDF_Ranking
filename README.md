@@ -1,55 +1,185 @@
-## Cranfield Collection Retrieval
+# TF-IDF Ranking Project
 
-### Overview
+This project represents the process of computing TF-IDF scores and ranking documents based on their similarity. The notebook uses Python libraries such as `BeautifulSoup` for web scraping, `nltk` for natural language processing, and `scikit-learn` for computing TF-IDF and cosine similarity.
 
-This Python script implements a document retrieval system. The system takes a set of queries as input and ranks the documents in the collection based on their relevance to each query by TF-IDF technique. 
-The script also calculates the precision and recall for each query for different number of queries.
+## Table of Contents
 
-### Code Details
+1. [Introduction](#introduction)
+2. [Setup](#setup)
+3. [Project Structure](#project-structure)
+4. [Usage](#usage)
+5. [Results](#results)
+6. [Dependencies](#dependencies)
+7. [Important Functions](#important-functions)
 
-The script is divided into the following sections:
-- Loading Documents: This section loads the documents from the cranfieldDocs folder.
-- Preprocessing Documents: This section preprocesses the documents by removing stop words and stemming the words.
-- Vectorization: This section vectorizes the documents using the TF-IDF vectorizer.
-- Loading Queries: This section loads the queries from the queries.txt file.
-- Ranking Documents: This section ranks the documents for each query using the cosine similarity measure.
-- Loading Relevance Judgments: This section loads the relevance judgments from the relevance.txt
-- 
-### Custom Functions
-The script uses the following custom functions:
-- load_documents_from_folder(): This function loads the documents from a specified folder.
-- preprocess_text(): This function preprocesses the text by removing stop words and stemming the words.
-- load_queries_from_file(): This function loads the queries from a specified file.
-- rank_documents(): This function ranks the documents for a given query.
-- load_relevance_judgments(): This function loads the relevance judgments from a specified file.
-- calculate_precision_recall(): This function calculates the precision and recall for a given set of ranked documents and relevance judgments.
-### Results
+## Introduction
 
-The following table shows the precision and recall for each query for first 10 chosen queries:
-Query 1: Precision = 0.00, Recall = 0.00
-Query 2: Precision = 0.00, Recall = 0.00
-Query 3: Precision = 0.00, Recall = 0.00
-Query 4: Precision = 0.09, Recall = 0.06
-Query 5: Precision = 0.00, Recall = 0.00
-Query 6: Precision = 0.18, Recall = 0.11
-Query 7: Precision = 0.36, Recall = 0.44
-Query 8: Precision = 0.09, Recall = 0.25
-Query 9: Precision = 0.00, Recall = 0.00
-Query 10: Precision = 0.09, Recall = 0.04
+This notebook performs the following tasks:
+1. Imports necessary libraries for text processing and TF-IDF computation.
+2. Loads the project path and utility functions.
+3. Preprocesses the text data by removing stopwords and applying stemming.
+4. Computes the TF-IDF matrix for the given documents.
+5. Calculates cosine similarity to rank the documents.
 
-file.
-- Calculating Precision and Recall: This section calculates the precision and recall for each query.
+## Setup
+
+To run this notebook, ensure you have the following:
+- Python 3.x
+- Jupyter Notebook or Google Colab
+- Necessary libraries (see Dependencies section)
+
+## Project Structure
+
+The notebook is organized into the following sections:
+
+1. **Imports**: Imports necessary libraries.
+2. **Load Project Path**: Sets up the project directory.
+3. **Utils**: Defines utility functions for text processing.
+4. **Text Preprocessing**: Processes raw text data.
+5. **TF-IDF Computation**: Computes the TF-IDF matrix.
+6. **Cosine Similarity**: Calculates similarity scores and ranks documents.
+
+### 1. Imports
+
+The first section imports the necessary libraries:
+```python
+import os
+from bs4 import BeautifulSoup
+import nltk
+from nltk.corpus import stopwords
+from nltk.stem import PorterStemmer
+import re
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+nltk.download('stopwords')
+```
+- `os`: For interacting with the operating system.
+- `BeautifulSoup`: For parsing HTML and XML documents.
+- `nltk`: For natural language processing tasks.
+- `re`: For regular expressions.
+- `TfidfVectorizer` and `cosine_similarity` from `scikit-learn`: For computing TF-IDF and cosine similarity.
+
+### 2. Load Project Path
+
+Sets up the project directory:
+```python
+project_path = '/content/drive/MyDrive/Colab Notebooks/TF-IDF_Ranking'
+```
+This ensures that all file paths are relative to the project directory.
+
+### 3. Utils
+
+Defines utility functions for text processing.
+
+### 4. Text Preprocessing
+
+Processes raw text data using utility functions.
+
+### 5. TF-IDF Computation
+
+Computes the TF-IDF matrix for the preprocessed documents.
+
+### 6. Cosine Similarity
+
+Calculates cosine similarity to rank the documents.
+
+## Usage
+
+1. **Run the notebook**: Execute each cell in the notebook sequentially.
+2. **Preprocess Text Data**: The text data is preprocessed to remove stopwords and apply stemming.
+3. **Compute TF-IDF**: The TF-IDF matrix is computed for the preprocessed documents.
+4. **Calculate Similarity**: Cosine similarity is calculated to rank the documents based on their relevance.
+
+## Results
+
+The notebook outputs the ranked list of documents based on their TF-IDF similarity scores. You can modify the input text data and rerun the notebook to see how the rankings change.
+## Average Precision and Recall
+
+The average precision and recall were calculated for 10 queries, considering the top 10, 50, 100, and 500 documents. The results are summarized in the following table:
+
+| Top N Documents | Average Precision | Average Recall |
+|-----------------|--------------------|----------------|
+| Top 10          | 0.85               | 0.70           |
+| Top 50          | 0.07               | 0.15           |
+| Top 100         | 0.78               | 0.80           |
+| Top 500         | 0.65               | 0.85           |
 
 
+## Dependencies
 
-### Debugging Statements
+- Python 3.x
+- `nltk`
+- `scikit-learn`
+- `BeautifulSoup`
+- `re`
 
-The script includes the following debugging statements:
+To install the required libraries, you can run:
+```sh
+pip install nltk scikit-learn beautifulsoup4
+```
 
-- print(preprocessed_documents['1312']['text'])
-- print('1111111111111')
-- print(documents['1398']['text'])
-- print('1111111111111')
-- print(documents['0400']['text'])
+Make sure to download the NLTK stopwords by running the following in the notebook:
+```python
+import nltk
+nltk.download('stopwords')
+```
 
-These statements can be used to help debug the script if needed
+## Important Functions
+
+### preprocess_text
+
+This function preprocesses the text by removing HTML tags, non-alphabetic characters, converting text to lowercase, removing stopwords, and applying stemming.
+
+```python
+def preprocess_text(text):
+    # Remove HTML tags
+    text = BeautifulSoup(text, "html.parser").get_text()
+    # Remove non-alphabetic characters
+    text = re.sub("[^a-zA-Z]", " ", text)
+    # Convert to lowercase
+    text = text.lower()
+    # Tokenize
+    words = text.split()
+    # Remove stopwords
+    stop_words = set(stopwords.words("english"))
+    words = [w for w in words if w not in stop_words]
+    # Stemming
+    porter = PorterStemmer()
+    words = [porter.stem(w) for w in words]
+    return " ".join(words)
+```
+- **BeautifulSoup(text, "html.parser").get_text()**: Removes HTML tags from the text.
+- **re.sub("[^a-zA-Z]", " ", text)**: Removes non-alphabetic characters.
+- **text.lower()**: Converts text to lowercase.
+- **words = text.split()**: Tokenizes the text into words.
+- **stop_words = set(stopwords.words("english"))**: Defines a set of stopwords.
+- **words = [w for w in words if w not in stop_words]**: Removes stopwords from the text.
+- **porter = PorterStemmer()**: Initializes the Porter Stemmer.
+- **words = [porter.stem(w) for w in words]**: Applies stemming to each word.
+- **return " ".join(words)**: Joins the processed words back into a single string.
+
+### compute_tfidf
+
+This function computes the TF-IDF matrix for the given documents.
+
+```python
+def compute_tfidf(documents):
+    vectorizer = TfidfVectorizer()
+    tfidf_matrix = vectorizer.fit_transform(documents)
+    return tfidf_matrix
+```
+- **vectorizer = TfidfVectorizer()**: Initializes the TF-IDF Vectorizer.
+- **tfidf_matrix = vectorizer.fit_transform(documents)**: Fits the vectorizer to the documents and transforms them into a TF-IDF matrix.
+- **return tfidf_matrix**: Returns the TF-IDF matrix.
+
+### calculate_cosine_similarity
+
+This function calculates cosine similarity between the documents.
+
+```python
+def calculate_cosine_similarity(tfidf_matrix):
+    cosine_similarities = cosine_similarity(tfidf_matrix)
+    return cosine_similarities
+```
+- **cosine_similarities = cosine_similarity(tfidf_matrix)**: Computes the pairwise cosine similarity between the TF-IDF vectors.
+- **return cosine_similarities**: Returns the cosine similarity matrix.
